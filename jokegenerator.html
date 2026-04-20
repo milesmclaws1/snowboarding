@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snow Joke Generator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(to bottom, #dff6ff, #b8e1f5);
+      color: #12324a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 90%;
+      max-width: 700px;
+      background-color: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #0b3d91;
+    }
+
+    p.description {
+      margin-top: 0;
+      margin-bottom: 25px;
+      font-size: 1rem;
+    }
+
+    .controls {
+      margin-bottom: 25px;
+    }
+
+    select, button {
+      padding: 12px 16px;
+      margin: 8px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    select {
+      background-color: #eef7fc;
+      color: #12324a;
+      border: 1px solid #b5d4e6;
+    }
+
+    button {
+      background-color: #0b3d91;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #1456c3;
+      transform: translateY(-2px);
+    }
+
+    .joke-box {
+      background-color: #f7fbfe;
+      border: 2px solid #cfe7f5;
+      border-radius: 14px;
+      padding: 25px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .setup {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .punchline {
+      font-size: 1.2rem;
+      color: #0b3d91;
+      display: none;
+    }
+
+    .footer-buttons {
+      margin-top: 20px;
+    }
+
+    .small-note {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #4b6b80;
+    }
+
+    a {
+      color: #0b3d91;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .setup {
+        font-size: 1.1rem;
+      }
+
+      .punchline {
+        font-size: 1rem;
+      }
+
+      select, button {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <h1>Snow Joke Generator</h1>
+    <p class="description">
+      Pick a category, generate a joke, and reveal the punchline when you're ready.
+    </p>
+
+    <div class="controls">
+      <select id="category">
+        <option value="all">All Jokes</option>
+        <option value="snowboarding">Snowboarding</option>
+        <option value="school">School</option>
+        <option value="dad">Dad Jokes</option>
+      </select>
+      <br>
+      <button onclick="generateJoke()">Generate Joke</button>
+      <button onclick="showPunchline()">Reveal Punchline</button>
+    </div>
+
+    <div class="joke-box">
+      <div class="setup" id="setup">Click “Generate Joke” to get started.</div>
+      <div class="punchline" id="punchline"></div>
+    </div>
+
+    <div class="footer-buttons">
+      <button onclick="copyJoke()">Copy Joke</button>
+    </div>
+
+    <p class="small-note">
+      <a href="snowboarding.html">Back to Scratch Page</a>
+    </p>
+  </div>
+
+  <script>
+    const jokes = {
+      snowboarding: [
+        {
+          setup: "Why do snowboarders make terrible secret agents?",
+          punchline: "Because they always leave tracks."
+        },
+        {
+          setup: "Why did the snowboarder bring a pencil to the mountain?",
+          punchline: "In case he wanted to draw some lines."
+        },
+        {
+          setup: "Why was the snowboarder so calm during the storm?",
+          punchline: "Because he already knew how to chill."
+        },
+        {
+          setup: "What do you call a snowboarder who tells great stories?",
+          punchline: "A shreditor."
+        }
+      ],
+      school: [
+        {
+          setup: "Why did the student eat his homework?",
+          punchline: "Because the teacher said it was a piece of cake."
+        },
+        {
+          setup: "Why was the math book so stressed?",
+          punchline: "Because it had too many problems."
+        },
+        {
+          setup: "Why did the computer go to school?",
+          punchline: "To improve its byte-sized knowledge."
+        },
+        {
+          setup: "Why did the pencil get good grades?",
+          punchline: "Because it stayed sharp."
+        }
+      ],
+      dad: [
+        {
+          setup: "Why don’t skeletons fight each other?",
+          punchline: "They don’t have the guts."
+        },
+        {
+          setup: "What do you call fake spaghetti?",
+          punchline: "An impasta."
+        },
+        {
+          setup: "Why couldn’t the bicycle stand up by itself?",
+          punchline: "It was two tired."
+        },
+        {
+          setup: "Did you hear about the cheese factory explosion?",
+          punchline: "There was nothing left but de-brie."
+        }
+      ]
+    };
+
+    let currentJoke = null;
+
+    function getAllJokes() {
+      return [...jokes.snowboarding, ...jokes.school, ...jokes.dad];
+    }
+
+    function generateJoke() {
+      const category = document.getElementById("category").value;
+      let selectedJokes = [];
+
+      if (category === "all") {
+        selectedJokes = getAllJokes();
+      } else {
+        selectedJokes = jokes[category];
+      }
+
+      const randomIndex = Math.floor(Math.random() * selectedJokes.length);
+      currentJoke = selectedJokes[randomIndex];
+
+      document.getElementById("setup").textContent = currentJoke.setup;
+      document.getElementById("punchline").textContent = currentJoke.punchline;
+      document.getElementById("punchline").style.display = "none";
+    }
+
+    function showPunchline() {
+      if (currentJoke) {
+        document.getElementById("punchline").style.display = "block";
+      } else {
+        document.getElementById("setup").textContent = "Generate a joke first.";
+        document.getElementById("punchline").style.display = "none";
+      }
+    }
+
+    function copyJoke() {
+      if (!currentJoke) {
+        alert("Generate a joke first.");
+        return;
+      }
+
+      const fullJoke = currentJoke.setup + " - " + currentJoke.punchline;
+
+      navigator.clipboard.writeText(fullJoke)
+        .then(() => {
+          alert("Joke copied to clipboard.");
+        })
+        .catch(() => {
+          alert("Could not copy the joke.");
+        });
+    }
+  </script>
+</body>
+</html>

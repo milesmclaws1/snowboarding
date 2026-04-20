@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snowboarding Adventures</title>
+    <link rel="stylesheet" href="css/snowboarding.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1 id="top">Snowboarding Adventures</h1>
+        
+        
+        <p><a href="#basics">Snowboarding Basics</a></p>
+        <p><a href="#video">Video</a></p>
+        <p><a href="#tableau">Tableau Graph</a></p>
+        <p><a href="index.html">Resume</a></p>
+        <p><a href="jokegenerator.html">Joke Generator</a></p>
+    </div>
+
+    <div class="content-box">
+        <h2>Why I Like Snowboarding</h2>
+        <p>
+            Snowboarding is fun because it combines speed, balance, style, and being outside in the mountains.
+            It is also something that lets people keep improving over time, whether they are learning basic turns
+            or trying tricks in the terrain park.
+        </p>
+
+        <img src="assets/img/snowboard friends.jpeg" alt="Snowboarder riding down a snowy mountain" width="500">
+    </div>
+
+    <div class="content-box" id="basics">
+        <h2>Snowboarding Basics</h2>
+        <ol>
+            <li>Things you need to start
+                <ul>
+                    <li>Snowboard</li>
+                    <li>Boots</li>
+                    <li>Helmet</li>
+                    <li>Warm jacket and snow pants</li>
+                </ul>
+            </li>
+            <li>Basic skills to learn
+                <ul>
+                    <li>Balancing on the board</li>
+                    <li>Turning heel side and toe side</li>
+                    <li>Stopping safely</li>
+                    <li>Getting on and off the lift</li>
+                </ul>
+            </li>
+            <li>Ways to improve
+                <ul>
+                    <li>Practice consistently</li>
+                    <li>Ride with experienced friends</li>
+                    <li>Watch technique videos</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="content-box" id="video">
+        <h2>Snowboarding Video</h2>
+        <p>Shawn White Final run:</p>
+
+        <iframe width="560" height="315"
+            src="https://www.youtube.com/watch?v=he03dVkhLTM"
+            title="YouTube snowboarding video"
+            frameborder="0
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="content-box" id="tableau">
+        <h2>Tableau Visualization</h2>
+        <p>live Tableau graph:</p>
+        <div class='tableauPlaceholder' id='viz1680000000000' style='position: relative'>
+            <noscript>
+                <a href='#'>
+                    <img alt='Tableau graph'
+                        src='https://public.tableau.com/static/images/Re/RegionalSampleWorkbook/Stocks/1_rss.png'
+                        style='border: none' />
+                </a>
+            </noscript>
+            <object class='tableauViz' style='display:none;'>
+                <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                <param name='embed_code_version' value='3' />
+                <param name='site_root' value='' />
+                <param name='name' value='RegionalSampleWorkbook/Stocks' />
+                <param name='tabs' value='no' />
+                <param name='toolbar' value='yes' />
+                <param name='static_image' value='https://public.tableau.com/static/images/Re/RegionalSampleWorkbook/Stocks/1.png' />
+                <param name='animate_transition' value='yes' />
+                <param name='display_static_image' value='yes' />
+                <param name='display_spinner' value='yes' />
+                <param name='display_overlay' value='yes' />
+                <param name='display_count' value='yes' />
+            </object>
+        </div>
+
+        <script type='text/javascript'>
+            var divElement = document.getElementById('viz1680000000000');
+            var vizElement = divElement.getElementsByTagName('object')[0];
+            vizElement.style.width = '100%';
+            vizElement.style.height = '600px';
+            var scriptElement = document.createElement('script');
+            scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+            vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+    </div>
+
+    <div class="footer">
+        <p><a href="#top">Back to Top</a></p>
+        <p>Created by Miles McLaws</p>
+    </div>
+
+</body>
+</html>
